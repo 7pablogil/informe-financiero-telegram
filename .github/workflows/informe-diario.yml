@@ -2,13 +2,14 @@ name: Informe financiero diario
 
 on:
   schedule:
-    - cron: "0 20 * * *"
-    - cron: "0 21 * * *"
+    - cron: "7 22 * * *"
+      timezone: "Europe/Madrid"
   workflow_dispatch:
 
 jobs:
   informe:
     runs-on: ubuntu-latest
+
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
