@@ -469,27 +469,20 @@ def send_telegram(message):
 
 def main():
     now = datetime.now(MADRID)
-
-    # El informe programado solo se envía
-    # a las 22:00 de Madrid.
-    # La ejecución manual desde GitHub sí envía siempre.
-
     event_name = os.environ.get(
-        "GITHUB_EVENT_NAME", ""
+        "GITHUB_EVENT_NAME", "desconocido"
     )
 
-    if (
-        event_name != "workflow_dispatch"
-        and now.hour != 22
-    ):
-        print(
-            f"No es la hora del informe en Madrid: "
-            f"{now.strftime('%H:%M')}. No se envía."
-        )
-        return
+    print(
+        f"Inicio del informe. Evento: {event_name}. "
+        f"Hora de Madrid: {now.strftime('%d/%m/%Y %H:%M:%S')}."
+    )
+
+    # El horario lo controla GitHub Actions.
+    # No filtramos por hora aquí, porque GitHub puede retrasar
+    # la ejecución programada y no queremos perder el informe.
 
     report = build_report()
-
     send_telegram(report)
 
     print("Informe enviado a Telegram.")
@@ -497,6 +490,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
- 
