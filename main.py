@@ -1,8 +1,8 @@
-
 import os
 import json
 import urllib.request
 import urllib.parse
+import urllib.error
 
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
@@ -18,10 +18,11 @@ datos = urllib.parse.urlencode({
 
 req = urllib.request.Request(url, data=datos)
 
-with urllib.request.urlopen(req, timeout=30) as respuesta:
-    resultado = json.loads(respuesta.read().decode("utf-8"))
-
-if resultado.get("ok"):
-    print("Mensaje enviado correctamente a Telegram.")
-else:
-    raise RuntimeError("Telegram no confirmó el envío.")
+try:
+    with urllib.request.urlopen(req, timeout=30) as respuesta:
+        resultado = json.loads(respuesta.read().decode("utf-8"))
+        print(resultado)
+except urllib.error.HTTPError as error:
+    detalle = error.read().decode("utf-8")
+    print("Respuesta de Telegram:", detalle)
+    raise
