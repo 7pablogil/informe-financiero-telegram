@@ -1,8 +1,9 @@
+
 name: Informe financiero diario
 
 on:
   schedule:
-    - cron: "7 22 * * *"
+    - cron: "0 9 * * *"
       timezone: "Europe/Madrid"
   workflow_dispatch:
 
